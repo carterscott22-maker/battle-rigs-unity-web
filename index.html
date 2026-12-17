@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -32,8 +32,8 @@
     companyName: "DefaultCompany",
     productName: "Battle Rigs",
     productVersion: "1.0",
-    // Phones have very sharp screens: cap the render resolution so the game stays smooth.
-    devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+    // Phones have very sharp screens: render at 1.5x on phones (2x on computers) so the game stays smooth.
+    devicePixelRatio: Math.min(window.devicePixelRatio || 1, /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ? 1.5 : 2),
     showBanner: function (m, type) { if (type === "error") document.getElementById("msg").textContent = m; },
   };
   var s = document.createElement("script");
